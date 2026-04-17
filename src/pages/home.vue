@@ -23,8 +23,8 @@
     <div id="#1" class="bg-accent q-py-xl  q-px-md">
       <div class="row items-center q-col-gutter-lg container">
         <div class="col-xs-12 col-md-5 text-center">
-          <q-card flat bordered class="rounded-borders bg-white q-pa-sm inline-block">
-            <q-img src="https://picsum.photos/400/500?random=2" style="max-width: 300px; width: 100%;" />
+          <q-card flat bordered class="rounded-borders bg-white q-pa-sm ">
+            <q-img src="../assets/46595684_386015135499993_2176722158251663230_n.jpg" style="max-width: 300px; width: 100%;" />
           </q-card>
         </div>
         <div class="col-xs-12 col-md-7">
@@ -91,7 +91,7 @@
         </div>
         <div class="col-xs-12 col-md-6 q-mt-lg q-mt-md-none text-center">
           <q-card flat bordered class="bg-white">
-            <q-img src="https://picsum.photos/600/400?random=20" style="max-width: 500px; width: 100%;" />
+            <q-img src="https://picsum.photos/600/400?random=3" style="max-width: 500px; width: 100%;" />
           </q-card>
         </div>
       </div>
