@@ -1,7 +1,7 @@
 <template>
   <q-page class="bg-primary text-secondary">
     
-    <section id="#" class="row items-center q-col-gutter-lg q-pa-lg container">
+    <div id="#" class="row items-center q-col-gutter-lg q-pa-lg container contacto" >
       <div class="col-xs-12 col-md-6 text-center text-md-left">
         <h1 class="text-h3 text-weight-bolder q-mt-none q-mb-md">¡BIENVENIDA!</h1>
         <h2 class="text-h2 text-weight-bold q-mb-xl">CURSO<br>CEJAS Y<br>PESTAÑAS</h2>
@@ -18,26 +18,10 @@
           <q-img src="https://picsum.photos/600/600?random=1" style="max-width: 500px; width: 100%;" />
         </q-card>
       </div>
-    </section>
-
-    <div class="bg-accent q-py-xl">
-      <div class="container text-center q-px-md">
-        <h3 class="text-h4 text-weight-bold q-mb-xl">Módulos del Curso</h3>
-        
-        <div class="row q-col-gutter-md">
-          <div v-for="modulo in modulos" :key="modulo.titulo" class="col-xs-12 col-sm-6 col-md-3">
-            <q-card flat bordered class="bg-white q-pa-md text-center flex flex-center" style="height: 100%">
-              <q-icon :name="modulo.icono" size="xl" color="secondary" class="q-mb-md" />
-              <div class="text-weight-bold q-mb-xs">{{ modulo.titulo }}</div>
-              <div class="text-caption text-grey-8">{{ modulo.texto }}</div>
-            </q-card>
-          </div>
-        </div>
-      </div>
     </div>
 
-    <section id="#1" class="q-py-xl container q-px-md">
-      <div class="row items-center q-col-gutter-lg">
+    <div id="#1" class="bg-accent q-py-xl  q-px-md">
+      <div class="row items-center q-col-gutter-lg container">
         <div class="col-xs-12 col-md-5 text-center">
           <q-card flat bordered class="rounded-borders bg-white q-pa-sm inline-block">
             <q-img src="https://picsum.photos/400/500?random=2" style="max-width: 300px; width: 100%;" />
@@ -53,11 +37,11 @@
           </q-list>
         </div>
       </div>
-    </section>
+    </div>
 
-    <div class="bg-accent q-py-xl">
+    <div class=" q-py-xl">
       <div class="container q-px-md text-center">
-        <h3 class="text-h4 text-weight-bold q-mb-xl">Testimonials</h3>
+        <h3 class="text-h4 text-weight-bold q-mb-xl">Trabajos</h3>
         
         <div class="row q-col-gutter-md justify-center">
           <div v-for="n in 3" :key="n" class="col-xs-12 col-sm-6 col-md-4">
@@ -72,6 +56,22 @@
                 </div>
               </div>
               <p class="text-caption text-grey-8 text-left">"Increíble curso. Aprendí muchísimo y Besabet explica todo súper claro. ¡Súper recomendada!"</p>
+            </q-card>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-accent q-py-xl">
+      <div class="container text-center q-px-md">
+        <h3 class="text-h4 text-weight-bold q-mb-xl">Módulos del Curso</h3>
+        
+        <div class="row q-col-gutter-md">
+          <div v-for="modulo in modulos" :key="modulo.titulo" class="col-xs-12 col-sm-6 col-md-3">
+            <q-card flat bordered class="bg-white q-pa-md text-center flex flex-center" style="height: 100%">
+              <q-icon :name="modulo.icono" size="xl" color="secondary" class="q-mb-md" />
+              <div class="text-weight-bold q-mb-xs">{{ modulo.titulo }}</div>
+              <div class="text-caption text-grey-8">{{ modulo.texto }}</div>
             </q-card>
           </div>
         </div>
@@ -124,6 +124,8 @@ const modulos = [
   max-width: 1200px;
   margin: 0 auto;
 }
+
+
 
 // Clases de utilidad para alineación de texto responsiva
 @media (max-width: $breakpoint-sm-max) {
