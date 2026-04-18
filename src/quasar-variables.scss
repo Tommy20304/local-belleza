@@ -71,9 +71,10 @@ $h-tags: (h1: map.get($headings, "h1"), h2: map.get($headings, "h2"), h3: map.ge
 
 $text-weights: (thin: 100, light: 300, regular: 400, medium: 500, bold: 700, bolder: 900) !default;
 
-$primary   : #e1b4db !default;
+$primary   : #ffaef4 !default;
 $secondary : #6a1b9a !default;
 $accent    : #fce4ec !default;
+$white-parra: #ffffffc2;
 
 // used by dark mode
 $dark-page : #121212 !default;

@@ -4,9 +4,9 @@
     <section class="hero-section relative-position flex flex-center text-center">
       <div class="hero-overlay absolute-full"></div>
       
-      <div class="hero-content z-top q-pa-md">
+      <div class="hero-content q-pa-md">
         <h1 class="font-brush text-dark q-ma-none welcome-text">¡BIENVENIDA!</h1>
-        <h2 class="font-title text-white q-my-md main-title">
+        <h2 class="font-title q-my-md main-title">
           LOCAL<br>CEJAS Y<br>PESTAÑAS
         </h2>
         <q-btn 
@@ -17,6 +17,56 @@
           size="lg" 
           padding="12px 40px"
         />
+      </div>
+    </section>
+
+    <section class="q-py-xl know-more q-px-md">
+      <div class="row q-col-gutter-xl items-center">
+        <div class="col-xs-12 col-md-4 text-center text-md-left">
+          <div class="profile-img-wrapper  relative-position">
+            <div class="profile-bg-offset absolute"></div>
+            <q-img 
+              src="https://picsum.photos/400/500?random=10" 
+              class="profile-img relative-position  rounded-borders" 
+              ratio="0.8"
+            />
+          </div>
+        </div>
+        
+        <div class="col-xs-12 col-md-8">
+          <h3 class="text-h4 text-weight-bolder text-white q-mt-none q-mb-md">Conoce a Besabet</h3>
+          <p class="text-body1 text-know-more q-mb-md">
+            Besabet Chacón es una esteticista experta en cejas y pestañas, dedicada a realzar la belleza natural con técnicas de vanguardia y atención personalizada.
+          </p>
+          <p class="text-subtitle2 text-weight-bold  text-white q-mb-sm">Credenciales Profesionales:</p>
+          <q-list dense class="text-body2 text-grey-8">
+            <q-item class="q-px-none text-know-more"><q-item-section avatar min-width="30px"><q-icon name="circle" size="8px" color="white"/></q-item-section><q-item-section>Esteticista Facial - 2019</q-item-section></q-item>
+            <q-item class="q-px-none text-know-more"><q-item-section avatar min-width="30px"><q-icon name="circle" size="8px" color="white"/></q-item-section><q-item-section>Especialista en Microblading</q-item-section></q-item>
+            <q-item class="q-px-none text-know-more"><q-item-section avatar min-width="30px"><q-icon name="circle" size="8px" color="white"/></q-item-section><q-item-section>Esteticista Profesional Master</q-item-section></q-item>
+          </q-list>
+        </div>
+      </div>
+    </section>
+
+    <section class="q-py-xl bg-primary">
+      <div class="container q-px-md text-center">
+        <h3 class="text-h4 text-weight-bolder text-dark q-mb-xl">Trabajos</h3>
+        
+        <div class="row q-col-gutter-lg justify-center">
+          <div v-for="n in 3" :key="n" class="col-xs-12 col-sm-6 col-md-4">
+            <q-card flat class="testimonial-card q-pa-lg text-center relative-position q-mt-md">
+              <q-avatar size="70px" class="absolute-top testimonial-avatar shadow-2">
+                <q-img :src="`https://picsum.photos/100/100?random=${n+20}`" />
+              </q-avatar>
+              <div class="q-pt-lg q-mt-sm">
+                <p class="text-caption text-dark text-italic">
+                  "Excelente experiencia, el curso superó mis expectativas. Las técnicas explicadas son muy profesionales."
+                </p>
+                <q-rating v-model="rating" max="5" size="1.2em" color="orange" readonly class="q-mt-sm" />
+              </div>
+            </q-card>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -38,57 +88,7 @@
       </div>
     </section>
 
-    <section class="q-py-xl container q-px-md">
-      <div class="row q-col-gutter-xl items-center">
-        <div class="col-xs-12 col-md-4 text-center text-md-left">
-          <div class="profile-img-wrapper inline-block relative-position">
-            <div class="profile-bg-offset absolute"></div>
-            <q-img 
-              src="https://picsum.photos/400/500?random=10" 
-              class="profile-img relative-position z-top rounded-borders" 
-              ratio="0.8"
-            />
-          </div>
-        </div>
-        
-        <div class="col-xs-12 col-md-8">
-          <h3 class="text-h4 text-weight-bolder text-dark q-mt-none q-mb-md">Conoce a Besabet</h3>
-          <p class="text-body1 q-mb-md">
-            Besabet Chacón es una esteticista experta en cejas y pestañas, dedicada a realzar la belleza natural con técnicas de vanguardia y atención personalizada.
-          </p>
-          <p class="text-subtitle2 text-weight-bold q-mb-sm">Credenciales Profesionales:</p>
-          <q-list dense class="text-body2 text-grey-8">
-            <q-item class="q-px-none"><q-item-section avatar min-width="30px"><q-icon name="circle" size="8px" color="dark"/></q-item-section><q-item-section>Esteticista Facial - 2019</q-item-section></q-item>
-            <q-item class="q-px-none"><q-item-section avatar min-width="30px"><q-icon name="circle" size="8px" color="dark"/></q-item-section><q-item-section>Especialista en Microblading</q-item-section></q-item>
-            <q-item class="q-px-none"><q-item-section avatar min-width="30px"><q-icon name="circle" size="8px" color="dark"/></q-item-section><q-item-section>Esteticista Profesional Master</q-item-section></q-item>
-          </q-list>
-        </div>
-      </div>
-    </section>
-
-    <section class="q-py-xl">
-      <div class="container q-px-md text-center">
-        <h3 class="text-h4 text-weight-bolder text-dark q-mb-xl">Testimonials</h3>
-        
-        <div class="row q-col-gutter-lg justify-center">
-          <div v-for="n in 3" :key="n" class="col-xs-12 col-sm-6 col-md-4">
-            <q-card flat class="testimonial-card q-pa-lg text-center relative-position q-mt-md">
-              <q-avatar size="70px" class="absolute-top testimonial-avatar shadow-2">
-                <q-img :src="`https://picsum.photos/100/100?random=${n+20}`" />
-              </q-avatar>
-              <div class="q-pt-lg q-mt-sm">
-                <p class="text-caption text-dark text-italic">
-                  "Excelente experiencia, el curso superó mis expectativas. Las técnicas explicadas son muy profesionales."
-                </p>
-                <q-rating v-model="rating" max="5" size="1.2em" color="orange" readonly class="q-mt-sm" />
-              </div>
-            </q-card>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-pale-pink q-py-xl q-mt-xl">
+    <section class="bg-primary q-py-xl ">
       <div class="container q-px-md">
         <h3 class="text-h4 text-weight-bolder text-dark text-center q-mb-xl">Contacto</h3>
         
@@ -146,7 +146,7 @@ $brand-pink-light: #fce4ec;
 $brand-pink-overlay: rgba(230, 180, 205, 0.65); /* Filtro de la imagen principal */
 
 .container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -169,6 +169,10 @@ $brand-pink-overlay: rgba(230, 180, 205, 0.65); /* Filtro de la imagen principal
 .hero-overlay {
   background: $brand-pink-overlay; /* El filtro rosado */
 }
+.hero-content h2{
+  color: white;
+  backdrop-filter: blur(0.1px) //it helps prevent it from being trapped by the pink background;
+}
 .font-brush {
   font-family: 'Caveat', cursive;
   font-size: 4.5rem;
@@ -188,6 +192,15 @@ $brand-pink-overlay: rgba(230, 180, 205, 0.65); /* Filtro de la imagen principal
   font-weight: bold;
   border-radius: 8px;
   backdrop-filter: blur(4px);
+}
+
+.know-more{
+  background-color: #a479ee;
+  //max-width: 1340px;
+  //margin: 0 auto
+}
+.text-know-more{
+  color: $white-parra
 }
 
 /* === 2. MÓDULOS === */
