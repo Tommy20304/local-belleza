@@ -52,7 +52,38 @@
       <div class="container q-px-md text-center">
         <h3 class="text-h4 text-weight-bolder text-dark q-mb-xl">Trabajos</h3>
         
-        <div class="row q-col-gutter-lg justify-center">
+        <div class="  justify-center">
+          <q-carousel
+          v-model="slide"
+          transition-prev="slide-right"
+          transition-next="slide-left"
+          swipeable
+          animated
+          control-color="primary"
+          navigation
+          padding
+          arrows
+          infinite
+          height="400px"
+          width="200px"
+          class="bg-grey-1 shadow-2 rounded-borders"
+        >
+        <q-carouser-slide v-for="(img, index) in imagen"
+          :key="index"
+          :name="index"
+          :img-src="img.url" class="no-padding">
+        
+          <q-img
+          :src=img.url
+          class="full-height"
+          fit="contain" 
+          />
+        </q-carouser-slide>
+
+        
+        
+        </q-carousel>
+          <!-- Tu comentario aquí 
           <div v-for="n in 3" :key="n" class="col-xs-12 col-sm-6 col-md-4">
             <q-card flat class="testimonial-card q-pa-lg text-center relative-position q-mt-md">
               <q-avatar size="70px" class="absolute-top testimonial-avatar shadow-2">
@@ -65,7 +96,9 @@
                 <q-rating v-model="rating" max="5" size="1.2em" color="orange" readonly class="q-mt-sm" />
               </div>
             </q-card>
+            
           </div>
+          -->
         </div>
       </div>
     </section>
@@ -116,13 +149,22 @@
 <script setup>
 import { ref, reactive } from 'vue'
 
-const rating = ref(5)
+const slide = ref(0);
 
 const form = reactive({
   nombre: '',
   email: '',
   mensaje: ''
 })
+
+const imagen = [
+  { url: 'https://picsum.photos/400/500?random=12' },
+  { url: 'https://picsum.photos/400/500?random=13' },
+  { url: 'https://picsum.photos/400/500?random=14' },
+  { url: 'https://picsum.photos/400/500?random=15' },
+  { url: 'https://picsum.photos/400/500?random=16' },
+  { url: 'https://picsum.photos/400/500?random=17' }
+]
 
 const modulos = [
   { icono: 'edit', titulo: 'Microblading', texto: 'Técnica de maquillaje semipermanente para cejas perfectas y naturales.' },
