@@ -145,13 +145,46 @@
                 <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">INSTAGRAM</p>
               </div>
 
-              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn">
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn" @click="confirm = true">
                 <q-avatar size="45px" square>
                     <q-img src="../assets/WhatsApp_icon.png" />
                 </q-avatar>
 
                 <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">WHATSAPP</p>
               </div>
+
+              <q-dialog v-model="confirm">
+                <q-card style="min-width: 300px">
+                  <q-card-section class="row items-center q-pb-none">
+                    <div class="text-h6">Contacto</div>
+                    <q-space />
+                    <q-btn icon="close" flat round dense v-close-popup />
+                  </q-card-section>
+
+                  <q-card-section class="q-pa-md">
+                    <q-input
+                      readonly
+                      filled
+                      v-model="phoneNumber"
+                      label="Número de teléfono"
+                      mask="+##-###-#######"
+                    >
+                      <template v-slot:append>
+                        <q-btn
+                          round
+                          dense
+                          flat
+                          icon="content_copy"
+                          @click="copyToClipboard"
+                        >
+                          <q-tooltip>Copiar al portapapeles</q-tooltip>
+                        </q-btn>
+                      </template>
+                    </q-input>
+                  </q-card-section>
+
+                </q-card>
+              </q-dialog>
 
             </div>
           </div>
@@ -203,9 +236,16 @@ import { LMap, LTileLayer, LMarker, LPopup } from "@vue-leaflet/vue-leaflet";
 import L from 'leaflet';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
-import { useQuasar } from 'quasar'
+import { copyToClipboard as quasarCopy, useQuasar } from 'quasar'
 
 const $q = useQuasar();
+const confirm = ref(false);
+const phoneNumber = ref('+58-412-6944356')
+
+const copyToClipboard = () => {
+  // Usamos la utilidad nativa de Quasar para copiar
+  quasarCopy(phoneNumber.value)
+}
 
 //to use the leaflet icons 
 let DefaultIcon = L.icon({
