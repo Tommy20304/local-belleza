@@ -157,7 +157,36 @@
           </div>
           <div class="col-xs-12 col-md-7 text-center">
             <q-card flat bordered class="bg-white map-card">
-              <q-img src="https://picsum.photos/800/400?random=30" style="width: 100%; height: 250px;" />
+                <q-card-section class="full-height">
+            
+                <l-map
+                  ref="map"
+                  v-model:zoom="zoom"
+                  :center="[location.lat, location.lng]"
+                  :use-global-leaflet="false"
+                >
+                  <l-tile-layer
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                    layer-type="base"
+                    name="OpenStreetMap"
+                  ></l-tile-layer>
+
+                  <l-marker :lat-lng="[location.lat, location.lng]">
+                    <l-popup>
+                      <div class="text-subtitle2">{{ location.label }}</div>
+                        <q-btn 
+                          flat 
+                          color="secondary" 
+                          icon="share" 
+                          label="Compartir" 
+                          size="sm"
+                          @click="shareLocation" 
+                        />
+                    </l-popup>
+                  </l-marker>
+                </l-map>
+            
+              </q-card-section>
             </q-card>
           </div>
         </div>
@@ -169,14 +198,63 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
+import "leaflet/dist/leaflet.css";
+import { LMap, LTileLayer, LMarker, LPopup } from "@vue-leaflet/vue-leaflet";
+import L from 'leaflet';
+import markerIcon from 'leaflet/dist/images/marker-icon.png';
+import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import { useQuasar } from 'quasar'
+
+const $q = useQuasar();
+
+//to use the leaflet icons 
+let DefaultIcon = L.icon({
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41]
+});
+
+L.Marker.prototype.options.icon = DefaultIcon;
+
+const location = ref({
+  lat: 10.451182,
+  lng: -64.147364,
+  label: '¡Hola! Aquí esta el local.'
+})
+
+//to share the location
+const shareLocation = async () => {
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${location.value.lat},${location.value.lng}`
+  
+  // 1. Intentar usar la Web Share API (Nativo en móviles) si se esta usando en un dispositivo mobil
+  if($q.platform.is.mobile){
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Ubicación compartida',
+          text: `Mira esta ubicación: ${location.value.label}`,
+          url: mapUrl
+        })
+
+      } catch (error) {
+        console.log('Error al compartir', error)
+      }
+    } else {
+      // Fallback para navegadores móviles muy antiguos que no soportan share
+      window.open(url, '_blank')
+    } 
+  }
+  else {
+    // 2. Fallback: copy to clipboard (portapapeles) or open window if it does not exist the navigator.share 
+    window.open(mapUrl, '_blank')
+  }
+}
+
+const zoom = ref(13); //to define the zoom;
 
 const slide = ref(0);
 
-const form = reactive({
-  nombre: '',
-  email: '',
-  mensaje: ''
-})
 
 const imagen = [
   { url: 'https://picsum.photos/400/500?random=12' },
@@ -323,6 +401,7 @@ $brand-pink-overlay: rgba(230, 180, 205, 0.65); /* Filtro de la imagen principal
 .map-card {
   border-radius: 12px;
   overflow: hidden;
+  width: 100%; height: 250px
 }
 
 /* MEDIA QUERIES PARA MÓVILES */
