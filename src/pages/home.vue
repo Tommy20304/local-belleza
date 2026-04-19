@@ -127,12 +127,33 @@
         
         <div class="row q-col-gutter-xl items-center">
           <div class="col-xs-12 col-md-5">
-            <q-form class="q-gutter-md">
-              <q-input v-model="form.nombre" label="Nombre" outlined dense bg-color="white" color="purple-4" />
-              <q-input v-model="form.email" label="Email" outlined dense type="email" bg-color="white" color="purple-4" />
-              <q-input v-model="form.mensaje" label="Mensaje" outlined dense type="textarea" bg-color="white" color="purple-4" />
-              <q-btn label="WhatsApp" icon="fab fa-whatsapp" class="full-width whatsapp-btn q-mt-md" no-caps size="md" />
-            </q-form>
+            <div class="q-gutter-md">
+              
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn">
+                <q-avatar size="45px" square>
+                    <q-img src="../assets/logo_de_Facebook.png" />
+                </q-avatar>
+
+                <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">FACEBOOK</p>
+              </div>
+
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn">
+                <q-avatar size="45px" square>
+                    <q-img src="../assets/instagram_logo_2022.svg.png" />
+                </q-avatar>
+
+                <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">INSTAGRAM</p>
+              </div>
+
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn">
+                <q-avatar size="45px" square>
+                    <q-img src="../assets/WhatsApp_icon.png" />
+                </q-avatar>
+
+                <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">WHATSAPP</p>
+              </div>
+
+            </div>
           </div>
           <div class="col-xs-12 col-md-7 text-center">
             <q-card flat bordered class="bg-white map-card">
@@ -288,8 +309,17 @@ $brand-pink-overlay: rgba(230, 180, 205, 0.65); /* Filtro de la imagen principal
 .whatsapp-btn {
   background-color: #8c60a8;
   color: white;
-  border-radius: 8px;
+  border-radius: 25px;
+  padding: 15px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
+
+.whatsapp-btn:hover{
+  background-color: #b791cf;
+}
+
+
 .map-card {
   border-radius: 12px;
   overflow: hidden;
