@@ -100,6 +100,15 @@
           </div>
           -->
         </div>
+
+        <q-btn 
+          class="hero-btn q-mt-md"
+          label="VER MAS..." 
+          no-caps 
+          unelevated
+          size="lg" 
+          padding="12px 40px"
+        />
       </div>
     </section>
 
