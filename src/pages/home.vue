@@ -1,7 +1,7 @@
 <template>
   <q-page class="text-grey-9">
     
-    <section class="hero-section relative-position flex flex-center text-center">
+    <section id="#hero" class="hero-section relative-position flex flex-center text-center">
       <div class="hero-overlay absolute-full"></div>
       
       <div class="hero-content q-pa-md">
@@ -20,7 +20,7 @@
       </div>
     </section>
 
-    <section class="q-py-xl know-more q-px-md">
+    <section id="#profile" class="q-py-xl know-more q-px-md">
       <div class="row q-col-gutter-xl items-center">
         <div class="col-xs-12 col-md-4 text-center text-md-left">
           <div class="profile-img-wrapper  relative-position">
@@ -139,7 +139,7 @@
       </div>
     </section>
 
-    <section class="bg-primary q-py-xl ">
+    <section id="#contact" class="bg-primary q-py-xl ">
       <div class="container q-px-md">
         <h3 class="text-h4 text-weight-bolder text-dark text-center q-mb-xl">Contacto</h3>
         
@@ -255,10 +255,45 @@ import L from 'leaflet';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import { copyToClipboard as quasarCopy, useQuasar } from 'quasar'
+import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
+
 
 const $q = useQuasar();
 const confirm = ref(false);
 const phoneNumber = ref('+58-412-6944356')
+const router = useRouter()
+
+//en este onMounted, usamos la api de intersectionObserver, para detectar la seccion que esta en pantalla y colocarlo en la ruta sin recargar la pagina
+//esto permitira que cuando colocamos la id de la seccion en la ruta, nos retornara a esa ruta
+onMounted(() => {
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 1.0 // Se activa cuando el 60% de la sección es visible
+  }
+
+  const observerCallback = (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const sectionId = entry.target.id
+        // Actualizamos el hash en la URL sin crear una nueva entrada en el historial 
+        // para evitar que el botón "atrás" se llene de hashes.
+        router.replace({ hash: `#${sectionId}` })
+      }
+    })
+  }
+
+  const observer = new IntersectionObserver(observerCallback, observerOptions)
+  /*
+  // Observamos todas las secciones que tengan un ID
+  document.querySelectorAll('section[id]').forEach((section) => {
+    observer.observe(section)
+  })*/
+
+  // Limpieza al destruir el componente
+  onUnmounted(() => observer.disconnect())
+})
 
 function sendToSocialNetword(netword){
   const urlFacebook = "https://www.facebook.com/profile.php?id=100045450785609&locale=es_LA";

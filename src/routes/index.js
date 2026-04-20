@@ -13,7 +13,16 @@ const router = createRouter({
             { path: '', name: "home", component: home,}
         ]
     },
-   ]
+   ],
+   scrollBehavior(to, from, savedPosition) { //habilita a opcion de desplazarse a una seccion especifica de una ruta
+    if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: 'smooth', // Opcional: hace que el scroll sea fluido
+      }
+    }
+    return { top: 0 }
+  },
 })
 
 export default router;

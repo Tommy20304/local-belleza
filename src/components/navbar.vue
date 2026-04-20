@@ -11,12 +11,12 @@
       <q-space />
 
       <div class="gt-sm row q-gutter-md">
-        <q-btn flat no-caps label="INICIO" />
-        <q-btn flat no-caps label="SOBRE MÍ" />
-        <q-btn flat no-caps label="CURSOS" />
+        <q-btn flat no-caps label="INICIO" :to="{ name: 'home', hash: '##hero' }" />
+        <q-btn flat no-caps label="SOBRE MÍ" :to="{ name: 'home', hash: '##profile' }"/>
+        <q-btn flat no-caps label="CURSO" />
         <q-btn flat no-caps label="TRABAJOS" />
         <q-btn flat no-caps label="AGENDAR CITA" />
-        <q-btn flat no-caps label="CONTACTO" />
+        <q-btn flat no-caps label="CONTACTO" :to="{ name: 'home', hash: '##contact' }"/>
       </div>
 
       <q-btn
@@ -40,27 +40,27 @@
   >
     <q-scroll-area class="fit">
       <q-list padding class="menu-list">
-        <q-item clickable v-ripple>
+        <q-item clickable style="color: #7C138F" :to="{ name: 'home', hash: '##hero' }">
           <q-item-section avatar> <q-icon name="home" /> </q-item-section>
           <q-item-section> INICIO </q-item-section>
         </q-item>
-        <q-item clickable v-ripple>
+        <q-item clickable style="color: #7C138F" :to="{ name: 'home', hash: '##profile' }">
           <q-item-section avatar> <q-icon name="person" /> </q-item-section>
           <q-item-section> SOBRE MÍ </q-item-section>
         </q-item>
-        <q-item clickable v-ripple>
+        <q-item clickable style="color: #7C138F">
           <q-item-section avatar> <q-icon name="school" /> </q-item-section>
           <q-item-section> CURSOS </q-item-section>
         </q-item>
-        <q-item clickable v-ripple>
+        <q-item clickable style="color: #7C138F">
           <q-item-section avatar> <q-icon name="chat" /> </q-item-section>
           <q-item-section> TRABAJOS </q-item-section>
         </q-item>
-        <q-item clickable v-ripple>
+        <q-item clickable style="color: #7C138F">
           <q-item-section avatar> <q-icon name="email" /> </q-item-section>
           <q-item-section> AGENDAR CITA </q-item-section>
         </q-item>
-        <q-item clickable v-ripple>
+        <q-item clickable  style="color: #7C138F" :to="{ name: 'home', hash: '##contact' }">
           <q-item-section avatar> <q-icon name="email" /> </q-item-section>
           <q-item-section> CONTACTO </q-item-section>
         </q-item>
@@ -80,4 +80,5 @@ const drawer = ref(false)
   max-width: 1200px;
   margin: 0 auto;
 }
+
 </style>
