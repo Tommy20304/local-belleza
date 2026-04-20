@@ -108,6 +108,7 @@
           unelevated
           size="lg" 
           padding="12px 40px"
+          :to="{ name: 'galeria-fotos'}"
         />
       </div>
     </section>

@@ -13,9 +13,10 @@
       <div class="gt-sm row q-gutter-md">
         <q-btn flat no-caps label="INICIO" :to="{ name: 'home', hash: '##hero' }" />
         <q-btn flat no-caps label="SOBRE MÍ" :to="{ name: 'home', hash: '##profile' }"/>
+        <q-btn flat no-caps label="PRECIOS" />
         <q-btn flat no-caps label="CURSO" />
         <q-btn flat no-caps label="TRABAJOS" :to="{ name: 'galeria-fotos'}"/>
-        <q-btn flat no-caps label="AGENDAR CITA" />
+        <q-btn flat no-caps label="AGENDAR CITA" :to="{ name: 'agendar-cita'}"/>
         <q-btn flat no-caps label="CONTACTO" :to="{ name: 'home', hash: '##contact' }"/>
       </div>
 
@@ -47,6 +48,10 @@
         <q-item clickable style="color: #7C138F" :to="{ name: 'home', hash: '##profile' }">
           <q-item-section avatar> <q-icon name="person" /> </q-item-section>
           <q-item-section> SOBRE MÍ </q-item-section>
+        </q-item>
+        <q-item clickable style="color: #7C138F">
+          <q-item-section avatar> <q-icon name="school" /> </q-item-section>
+          <q-item-section> PRECIOS </q-item-section>
         </q-item>
         <q-item clickable style="color: #7C138F">
           <q-item-section avatar> <q-icon name="school" /> </q-item-section>
