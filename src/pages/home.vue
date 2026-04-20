@@ -105,19 +105,37 @@
 
     <section class="bg-pale-pink q-py-xl">
       <div class="container text-center q-px-md">
-        <h3 class="text-h4 text-weight-bolder text-dark q-mb-xl">Módulos del Curso</h3>
+        <h3 class="text-h4 text-weight-bolder text-dark q-mb-xl">Inscribete en mi Curso</h3>
+        <h5 style="color: black">Quieres aprender a acomodar cejas y pestañas? No esperes más, inscribete a este curso que permite aprender estos conceptos</h5>
         
-        <div class="row q-col-gutter-lg justify-center">
-          <div v-for="modulo in modulos" :key="modulo.titulo" class="col-xs-12 col-sm-6 col-md-3">
-            <q-card flat class="module-card bg-white q-pa-lg text-center flex flex-center column full-height">
-              <q-avatar size="60px" class="bg-purple-light q-mb-md">
-                <q-icon :name="modulo.icono" size="30px" color="white" />
-              </q-avatar>
-              <div class="text-subtitle1 text-weight-bold q-mb-sm">{{ modulo.titulo }}</div>
-              <div class="text-caption text-grey-7">{{ modulo.texto }}</div>
+        <div class="row q-col-gutter-lg justify-center q-mb-xl">
+          <div v-for="modulo in modulos" :key="modulo.titulo" class="col-xs-12 col-sm-6 col-md-3 ">
+            <q-card flat class="module-card bg-white full-height">
+              <q-img 
+                :src="'https://picsum.photos/600/300?random=3'" 
+                :ratio="16/9"
+              />
+
+              <q-card-section class="text-center">
+                <div class="text-subtitle1 text-weight-bold q-mb-sm">
+                  {{ modulo.titulo }}
+                </div>
+                <div class="text-caption text-grey-7">
+                  {{ modulo.texto }}
+                </div>
+              </q-card-section>
             </q-card>
           </div>
         </div>
+
+        <q-btn 
+          class="hero-btn q-mt-md "
+          label="INSCRIBIRSE AL CURSO" 
+          no-caps 
+          unelevated
+          size="lg" 
+          padding="12px 40px"
+        />
       </div>
     </section>
 
