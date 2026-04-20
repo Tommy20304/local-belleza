@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory} from "vue-router";
 import home from "../pages/home.vue";
 import mainLayout from "../layouts/mainLayout.vue";
+import PhotoGallery from "../pages/photoGallery.vue";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -10,7 +11,8 @@ const router = createRouter({
         component: mainLayout,
         children: [
             // Todas estas páginas se renderizarán DENTRO del q-page-container del layout
-            { path: '', name: "home", component: home,}
+            { path: '', name: "home", component: home,},
+            { path: 'galeria-fotos', name: "galeria-fotos", component: PhotoGallery}
         ]
     },
    ],

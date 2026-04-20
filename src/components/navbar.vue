@@ -14,7 +14,7 @@
         <q-btn flat no-caps label="INICIO" :to="{ name: 'home', hash: '##hero' }" />
         <q-btn flat no-caps label="SOBRE MÍ" :to="{ name: 'home', hash: '##profile' }"/>
         <q-btn flat no-caps label="CURSO" />
-        <q-btn flat no-caps label="TRABAJOS" />
+        <q-btn flat no-caps label="TRABAJOS" :to="{ name: 'galeria-fotos'}"/>
         <q-btn flat no-caps label="AGENDAR CITA" />
         <q-btn flat no-caps label="CONTACTO" :to="{ name: 'home', hash: '##contact' }"/>
       </div>
@@ -52,7 +52,7 @@
           <q-item-section avatar> <q-icon name="school" /> </q-item-section>
           <q-item-section> CURSOS </q-item-section>
         </q-item>
-        <q-item clickable style="color: #7C138F">
+        <q-item clickable style="color: #7C138F" :to="{ name: 'galeria-fotos'}">
           <q-item-section avatar> <q-icon name="chat" /> </q-item-section>
           <q-item-section> TRABAJOS </q-item-section>
         </q-item>
