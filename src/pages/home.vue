@@ -129,7 +129,7 @@
           <div class="col-xs-12 col-md-5">
             <div class="q-gutter-md">
               
-              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn">
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn" @click="sendToSocialNetword('facebook')">
                 <q-avatar size="45px" square>
                     <q-img src="../assets/logo_de_Facebook.png" />
                 </q-avatar>
@@ -137,7 +137,7 @@
                 <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">FACEBOOK</p>
               </div>
 
-              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn">
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn" @click="sendToSocialNetword('instagram')">
                 <q-avatar size="45px" square>
                     <q-img src="../assets/instagram_logo_2022.svg.png" />
                 </q-avatar>
@@ -241,6 +241,17 @@ import { copyToClipboard as quasarCopy, useQuasar } from 'quasar'
 const $q = useQuasar();
 const confirm = ref(false);
 const phoneNumber = ref('+58-412-6944356')
+
+function sendToSocialNetword(netword){
+  const urlFacebook = "https://www.facebook.com/profile.php?id=100045450785609&locale=es_LA";
+  const urlInstagram = "https://www.instagram.com/tomasalbertofernandezchacon/";
+  
+  if(netword == "facebook")
+    window.open(urlFacebook, '_blank');
+  else
+    window.open(urlInstagram, '_blank');
+  
+}
 
 const copyToClipboard = () => {
   // Usamos la utilidad nativa de Quasar para copiar
