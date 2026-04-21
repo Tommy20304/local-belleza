@@ -13,7 +13,7 @@
             <span class="text-secondary">0412-6944356</span>.
           </div>
           <div class="text-subtitle1 q-mt-sm text-grey-8">
-            Comunícate con ella para cuadrar el horario y los servicios.
+            Comunícate con ella para cuadrar el horario, el servicio y los metodos de pago.
           </div>
         </q-card-section>
       </q-card>

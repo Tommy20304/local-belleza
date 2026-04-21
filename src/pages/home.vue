@@ -1,7 +1,7 @@
 <template>
   <q-page class="text-grey-9">
     
-    <section id="#hero" class="hero-section relative-position flex flex-center text-center">
+    <section id="hero" class="hero-section relative-position flex flex-center text-center">
       <div class="hero-overlay absolute-full"></div>
       
       <div class="hero-content q-pa-md">
@@ -16,11 +16,12 @@
           unelevated
           size="lg" 
           padding="12px 40px"
+          :to="{ name: 'agendar-cita'}"
         />
       </div>
     </section>
 
-    <section id="#profile" class="q-py-xl know-more q-px-md">
+    <section id="profile" class="q-py-xl know-more q-px-md">
       <div class="row q-col-gutter-xl items-center">
         <div class="col-xs-12 col-md-4 text-center text-md-left">
           <div class="profile-img-wrapper  relative-position">
@@ -149,7 +150,7 @@
       </div>
     </section>
 
-    <section id="#contact" class="bg-primary q-py-xl ">
+    <section id="contact" class="bg-primary q-py-xl ">
       <div class="container q-px-md">
         <h3 class="text-h4 text-weight-bolder text-dark text-center q-mb-xl">Contacto</h3>
         
