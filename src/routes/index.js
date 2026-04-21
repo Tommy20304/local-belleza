@@ -4,6 +4,8 @@ import mainLayout from "../layouts/mainLayout.vue";
 import PhotoGallery from "../pages/photoGallery.vue";
 import AgendarCita from "../pages/agendarCita.vue";
 import AgendarCurso from "../pages/agendarCurso.vue";
+import AdministratorLayout from "../layouts/administratorLayout.vue";
+import AdministratorLogin from "../pages/administratorLogin.vue";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -19,6 +21,13 @@ const router = createRouter({
             { path: 'agendar-curso', name: "agendar-curso", component: AgendarCurso},
         ]
     },
+    {
+      path: "/admin", 
+      component: AdministratorLayout,
+      children: [
+        { path: 'login', name: "login", component: AdministratorLogin},
+      ]
+    }
    ],
    scrollBehavior(to, from, savedPosition) { //habilita a opcion de desplazarse a una seccion especifica de una ruta
     if (to.hash) {
