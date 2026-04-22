@@ -7,15 +7,17 @@
       </q-card-section>
 
       <q-card-section>
-        <q-form @submit="handleSubmit" class="q-gutter-md">
+        <q-form ref="formlogin" @submit="handleSubmit" class="q-gutter-md">
 
           <q-input
             filled
-            v-model="loginData.password"
+            v-model="password"
             :type="isPwd ? 'password' : 'text'"
             label="Contraseña"
             color="secondary"
-            :rules="[val => val && val.length >= 6 || 'Mínimo 6 caracteres']"
+            :error="errorObject.isError"
+            :error-message="errorObject.errorMessages"
+            
           >
             <template v-slot:prepend>
               <q-icon name="lock" />
@@ -35,7 +37,7 @@
               type="submit" 
               color="secondary" 
               class="full-width"
-              :loading="loading"
+             
             />
           </div>
         </q-form>
@@ -46,23 +48,31 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
+import info from "../info.json"
 
 const isPwd = ref(true)
-const loading = ref(false)
 
-const loginData = reactive({
-  password: ''
+//to place the errors
+const errorObject = reactive({
+    isError: false,
+    errorMessages: ''
 })
 
+const password = ref(null);
+
 const handleSubmit = async () => {
-  loading.value = true
-  
+    resetErrors();
 
-    // Aquí iría tu lógica de autenticación (ej. llamada a Supabase o Axios)
-    console.log('Datos enviados:', loginData);
+    if(password.value.toLowerCase() != info.password){
+        errorObject.isError = true;
+        errorObject.errorMessages = "La contrase es Incorrecta";
+        return;
+    }
+
     
-    // Simulación de éxito
-    loading.value = false;
-
+}
+function resetErrors(){
+    errorObject.isError = false;
+    errorObject.errorMessages = ''
 }
 </script>
