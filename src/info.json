@@ -16,5 +16,7 @@
         "efectivo": "2000bs",
         "pago-movil": "18$",
         "divisa": "14"
-    }}
+    }},
+    "servicios": ["cejas", "pestañas", "depilacion", "pelo-a-pelo"],
+    "claveAcceso": "1234"
 }

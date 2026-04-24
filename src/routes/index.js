@@ -6,6 +6,8 @@ import AgendarCita from "../pages/agendarCita.vue";
 import AgendarCurso from "../pages/agendarCurso.vue";
 import AdministratorLayout from "../layouts/administratorLayout.vue";
 import AdministratorLogin from "../pages/administratorLogin.vue";
+import ChangePrices from "../pages/changePrices.vue";
+import info from "../info.json";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -26,6 +28,7 @@ const router = createRouter({
       component: AdministratorLayout,
       children: [
         { path: 'login', name: "login", component: AdministratorLogin},
+        { path: 'changePrices', name: "changePrices", component: ChangePrices},
       ]
     }
    ],
@@ -39,5 +42,28 @@ const router = createRouter({
     return { top: 0 }
   },
 })
+
+router.beforeEach((to, from, next) => {
+
+  // 1. Revisamos si el key del navagador es correcto
+  const isAuthenticated = localStorage.getItem('key') == info.claveAcceso;
+ 
+  // 2. Si intentamos ir a la ruta de cambio de precios y el usuario NO está autenticado
+
+  if (to.name === 'changePrices' && !isAuthenticated) {
+    // Lo redirigimos al login
+    return next('/admin/login');
+  } 
+  // 3. Si el usuario ya está logueado e intenta ir al login, lo mandamos al home
+  else if (to.name === 'login' && isAuthenticated) {
+    return next('/');
+  }
+  
+  // 4. En cualquier otro caso, dejamos que pase
+  else {
+    next();
+  }
+
+});
 
 export default router;
