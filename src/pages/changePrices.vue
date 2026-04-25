@@ -86,22 +86,22 @@
 
 <script setup>
 import { computed, reactive, ref, watch } from 'vue';
-import info from "../info.json"
+import db from '../db';
 
 const cambio = ref(false);
 const lista = ref(["hola", "como"]);
-const service = info.servicios.reduce((acc, service) => {
+const service = db.servicios.reduce((acc, service) => {
 
     const ObjectPrices = reactive({
-        pagoMovil: info.precios[service]["pago-movil"],
-        efectivo: info.precios[service]["efectivo"],
-        divisa: info.precios[service]["divisa"]
+        pagoMovil: db.precios[service]["pago-movil"],
+        efectivo: db.precios[service]["efectivo"],
+        divisa: db.precios[service]["divisa"]
     });
 
     //computed values
-    const pagoMovil = computed(() => info.precios[service]["pago-movil"] != ObjectPrices.pagoMovil);
-    const efectivo =  computed(() => info.precios[service]["efectivo"] != ObjectPrices.efectivo);
-    const divisa = computed(() => info.precios[service]["divisa"] != ObjectPrices.divisa);
+    const pagoMovil = computed(() => db.precios[service]["pago-movil"] != ObjectPrices.pagoMovil);
+    const efectivo =  computed(() => db.precios[service]["efectivo"] != ObjectPrices.efectivo);
+    const divisa = computed(() => db.precios[service]["divisa"] != ObjectPrices.divisa);
 
 
     //array of computed values

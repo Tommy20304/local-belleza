@@ -7,7 +7,7 @@ import AgendarCurso from "../pages/agendarCurso.vue";
 import AdministratorLayout from "../layouts/administratorLayout.vue";
 import AdministratorLogin from "../pages/administratorLogin.vue";
 import ChangePrices from "../pages/changePrices.vue";
-import info from "../info.json";
+import db from "../db";
 
 const router = createRouter({
     history: createWebHistory(),
@@ -46,7 +46,7 @@ const router = createRouter({
 router.beforeEach((to, from, next) => {
 
   // 1. Revisamos si el key del navagador es correcto
-  const isAuthenticated = localStorage.getItem('key') == info.claveAcceso;
+  const isAuthenticated = localStorage.getItem('key') == db.claveAcceso;
  
   // 2. Si intentamos ir a la ruta de cambio de precios y el usuario NO está autenticado
 

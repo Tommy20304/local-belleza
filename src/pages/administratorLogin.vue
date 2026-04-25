@@ -48,7 +48,7 @@
 
 <script setup>
 import { ref, reactive } from 'vue'
-import info from "../info.json"
+import db from '../db';
 
 const isPwd = ref(true)
 
@@ -63,13 +63,14 @@ const password = ref(null);
 const handleSubmit = async () => {
     resetErrors();
 
-    if(password.value.toLowerCase() != info.password){
+    if(password.value.toLowerCase() != db.password){
         errorObject.isError = true;
         errorObject.errorMessages = "La contrase es Incorrecta";
         return;
     }
 
-    
+    localStorage.setItem('key', db.claveAcceso);
+    window.location.href = "/changePrices";   
 }
 function resetErrors(){
     errorObject.isError = false;

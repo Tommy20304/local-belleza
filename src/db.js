@@ -1,4 +1,4 @@
-{
+const db = {
     "password": "1234",
     "precios": {"depilacion": {
         "efectivo": "589bs",
@@ -20,3 +20,5 @@
     "servicios": ["cejas", "pestañas", "depilacion", "pelo-a-pelo"],
     "claveAcceso": "1234"
 }
+
+export default db;
