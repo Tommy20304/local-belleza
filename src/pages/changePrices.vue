@@ -1,32 +1,87 @@
 <template>
-<q-page>
-    <div class="q-pa-md text-center col-xs-12 col-sm-6 col-md-3 ">
-        <h2>Manipular Precios</h2>
-    
-        <q-card v-for="item in service" class="card" >
-            <q-card-section class="text-center">
-                <h4>{{ item.name }}</h4>
-            </q-card-section>
+  <q-page class="bg-grey-1 q-pa-lg">
+    <div class="row justify-center">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="text-h4 text-weight-bold text-secondary q-mb-xl text-center">
+          Manipular Precios
+        </div>
 
-            <q-card-section class="row q-col-gutter-lg justify-center">
-                <q-input filled color="secondary" label="Pago Movil" v-model="item.price.pagoMovil"> </q-input>
-                <q-input filled color="secondary" label="Efectivo" v-model="item.price.efectivo"></q-input>
-                <q-input filled color="secondary" label="Divisa" v-model="item.price.divisa"></q-input>
-            </q-card-section>
+        <div class="row q-col-gutter-lg">
+          <div v-for="item in service" :key="item.name" class="col-12">
+            <q-card flat bordered class="my-card shadow-2">
+              <q-card-section class="bg-secondary text-white">
+                <div class="text-h6">{{ item.name }}</div>
+              </q-card-section>
 
-            <q-btn 
-              label="Modificar Precios" 
-              type="submit" 
-              color="secondary" 
-              class="boton"
-              @click="mostrarPrecio(item)"
-              :disable="determinarComputed(item.computedValues)"
-    
-             
-            />
-        </q-card>
+              <q-separator />
+
+              <q-card-section class="q-pa-md">
+                <div class="row q-col-gutter-md items-center">
+                  <div class="col-12 col-sm-4">
+                    <q-input 
+                      outlined 
+                      stack-label
+                      v-model.number="item.price.pagoMovil"
+                      label="Pago Móvil"
+                      prefix="Bs."
+                      color="secondary"
+                    >
+                      <template v-slot:prepend>
+                        <q-icon name="smartphone" />
+                      </template>
+                    </q-input>
+                  </div>
+
+                  <div class="col-12 col-sm-4">
+                    <q-input 
+                      outlined 
+                      stack-label
+                      v-model.number="item.price.efectivo"
+                      label="Efectivo"
+                      prefix="Bs."
+                      color="secondary"
+                    >
+                      <template v-slot:prepend>
+                        <q-icon name="payments" />
+                      </template>
+                    </q-input>
+                  </div>
+
+                  <div class="col-12 col-sm-4">
+                    <q-input 
+                      outlined 
+                      stack-label
+                      v-model.number="item.price.divisa"
+                      label="Divisa"
+                      prefix="$"
+                      color="secondary"
+                    >
+                      <template v-slot:prepend>
+                        <q-icon name="attach_money" />
+                      </template>
+                    </q-input>
+                  </div>
+                </div>
+              </q-card-section>
+
+              <q-separator />
+
+              <q-card-actions align="right" class="q-pa-md">
+                <q-btn 
+                  unelevated 
+                  label="Guardar Cambios" 
+                  icon="save"
+                  color="secondary" 
+                  :disable="determinarComputed(item.computedValues)"
+                  @click="mostrarPrecio(item)"
+                />
+              </q-card-actions>
+            </q-card>
+          </div>
+        </div>
+      </div>
     </div>
-</q-page>
+  </q-page>
 </template>
 
 <script setup>
@@ -73,15 +128,12 @@ function mostrarPrecio(object){
 }
 </script>
 
-<style>
-
-.card{
-    max-width: 1000px; 
-    margin: 0 auto; 
-    margin-bottom: 50px;
+<style scoped>
+.my-card {
+  transition: transform 0.2s ease-in-out;
+  border-radius: 12px;
 }
-.boton{
-    margin-top: 20px; 
-    margin-bottom: 20px;
+.my-card:hover {
+  transform: translateY(-4px);
 }
 </style>

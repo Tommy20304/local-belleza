@@ -174,7 +174,7 @@
                 <p style="font-weight: bold; color: white ; height: 10px; font-size: 18px">INSTAGRAM</p>
               </div>
 
-              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn" @click="confirm = true">
+              <div class="row q-gutter-x-md justify-center items-center whatsapp-btn" @click="sendToSocialNetword('whatsapp')">
                 <q-avatar size="45px" square>
                     <q-img src="../assets/WhatsApp_icon.png" />
                 </q-avatar>
@@ -309,12 +309,20 @@ onMounted(() => {
 function sendToSocialNetword(netword){
   const urlFacebook = "https://www.facebook.com/profile.php?id=100045450785609&locale=es_LA";
   const urlInstagram = "https://www.instagram.com/tomasalbertofernandezchacon/";
+
+  // const for watsapp
+  const phone = "584126944356"; 
+  const message = encodeURIComponent("Hola, me gustaría solicitar información sobre los servicios.");
+
+  const urlWhatsApp = `https://wa.me/${phone}?text=${message}`;
   
   if(netword == "facebook")
     window.open(urlFacebook, '_blank');
-  else
+  else if(netword == "instagram")
     window.open(urlInstagram, '_blank');
-  
+  else if(netword == "whatsapp")
+    window.open(urlWhatsApp, '_blank');
+
 }
 
 const copyToClipboard = () => {
