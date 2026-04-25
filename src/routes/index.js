@@ -7,7 +7,9 @@ import AgendarCurso from "../pages/agendarCurso.vue";
 import AdministratorLayout from "../layouts/administratorLayout.vue";
 import AdministratorLogin from "../pages/administratorLogin.vue";
 import ChangePrices from "../pages/changePrices.vue";
+import AdminHome from "../pages/adminHome.vue";
 import db from "../db";
+
 
 const router = createRouter({
     history: createWebHistory(),
@@ -29,6 +31,7 @@ const router = createRouter({
       children: [
         { path: 'login', name: "login", component: AdministratorLogin},
         { path: 'changePrices', name: "changePrices", component: ChangePrices},
+        { path: 'admin-home', name: "adminHome", component: AdminHome}
       ]
     }
    ],
