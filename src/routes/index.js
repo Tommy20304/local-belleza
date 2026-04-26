@@ -8,7 +8,9 @@ import AdministratorLayout from "../layouts/administratorLayout.vue";
 import AdministratorLogin from "../pages/administratorLogin.vue";
 import ChangePrices from "../pages/changePrices.vue";
 import AdminHome from "../pages/adminHome.vue";
+import AddService from "../pages/manageService.vue";
 import db from "../db";
+import ManageService from "../pages/manageService.vue";
 
 
 const router = createRouter({
@@ -31,7 +33,8 @@ const router = createRouter({
       children: [
         { path: 'login', name: "login", component: AdministratorLogin},
         { path: 'changePrices', name: "changePrices", component: ChangePrices},
-        { path: 'admin-home', name: "adminHome", component: AdminHome}
+        { path: 'admin-home', name: "adminHome", component: AdminHome},
+        { path: 'manage-service', name: "manageService", component: ManageService}
       ]
     }
    ],

@@ -31,6 +31,12 @@
       </q-item-section>
       <q-item-section >Inicio</q-item-section>
     </q-item>
+    <q-item clickable v-ripple :to="{ name: 'manageService'}">
+      <q-item-section avatar>
+        <q-icon name="add" />
+      </q-item-section>
+      <q-item-section>Gestionar Servicios</q-item-section>
+    </q-item>
     <q-item clickable v-ripple :to="{ name: 'changePrices'}">
       <q-item-section avatar>
         <q-icon name="attach_money" />
