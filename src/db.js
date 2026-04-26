@@ -18,7 +18,7 @@ const db = {
         "divisa": "14"
     }},
     "servicios": ["cejas", "pestañas", "depilacion", "pelo-a-pelo"],
-    "claveAcceso": "1234"
+    "claveAcceso": "wIu3098sdfj"
 }
 
 export default db;

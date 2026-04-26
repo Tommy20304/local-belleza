@@ -38,9 +38,24 @@
                       v-model.number="nuevoServicio.precio"
                       label="Precio"
                       color="secondary"
+                      class="compact-select-input"
                     >
                       <template v-slot:prepend>
-                        <q-icon name="payments" />
+                        <q-select
+                        v-model="nuevoServicio.moneda"
+                        :options="['bs', '$']"
+                        borderless
+                        dense
+                        options-dense
+                        behavior="menu"
+                        emit-value
+                        map-options
+                        color="secondary"
+                        style="width: 45px;"
+                        class="no-padding-select"
+                      />
+                      
+                        
                       </template>
                     </q-input>
                   </div>
@@ -71,6 +86,7 @@
                   label="Guardar Servicio" 
                   icon="save"
                   color="secondary" 
+                  :disable="!nuevoServicio.nombre || !nuevoServicio.precio || !nuevoServicio.imagen"
                   @click="guardarServicio"
                 />
               </q-card-actions>
@@ -87,7 +103,7 @@
 
               <q-card-section class="q-pa-md">
                 <div class="text-h6 q-mb-md">Selecciona el servicio a eliminar</div>
-                <q-scroll-area :style="servicios.length <= 3 ? `height: ${servicios.length * 60}px; max-width: 100%` : 'height: 300px; max-width: 100%'">
+                <q-scroll-area :style="db.servicios.length <= 3 ? `height: ${db.servicios.length * 60}px; max-width: 100%` : 'height: 300px; max-width: 100%'">
                   <q-list bordered separator>
 
                     <q-item v-ripple>
@@ -99,19 +115,19 @@
                     </q-item>
                   
                   <q-item 
-                    v-for="servicio in servicios" 
-                    :key="servicio.id" 
+                    v-for="servicio, index in db.servicios" 
+                    :key="index" 
                     tag="label" 
                     v-ripple
                     color="secondary"
-                    :class="servicioAEliminar?.id === servicio.id ? 'bg-red-1' : ''"
+                    :class="servicioAEliminar === servicio ? 'bg-red-1' : ''"
                   >
                     <q-item-section side>
                       <q-radio v-model="servicioAEliminar" :val="servicio" color="secondary"/>
                     </q-item-section>
                     <q-item-section>
-                      <q-item-label>{{ servicio.nombre }}</q-item-label>
-                      <q-item-label caption>${{ servicio.precio }}</q-item-label>
+                      <q-item-label>{{ servicio }}</q-item-label>
+                      <q-item-label caption>${{ db.precios[servicio]["divisa"] }}</q-item-label>
                     </q-item-section>
                   </q-item>
                 </q-list>
@@ -145,7 +161,7 @@
               <q-card-section class="q-pa-md">
                 <div class="text-h6 q-mb-md">Selecciona el servicio a modificar</div>
                 
-                <q-scroll-area :style="servicios.length <= 3 ? `height: ${servicios.length * 60}px; max-width: 100%` : 'height: 300px; max-width: 100%'">
+                <q-scroll-area :style="db.servicios.length <= 3 ? `height: ${db.servicios.length * 60}px; max-width: 100%` : 'height: 300px; max-width: 100%'">
                   <q-list bordered separator>
 
                 
@@ -159,19 +175,19 @@
                   
 
                   <q-item 
-                    v-for="servicio in servicios" 
-                    :key="servicio.id" 
+                    v-for="servicio, index in db.servicios" 
+                    :key="index" 
                     tag="label" 
                     v-ripple
                     color="secondary"
-                    :class="servicioAModificar?.id === servicio.id ? 'bg-green-1' : ''"
+                    :class="servicioAModificar === servicio ? 'bg-green-1' : ''"
                   >
                     <q-item-section side>
                       <q-radio v-model="servicioAModificar" :val="servicio" color="secondary"/>
                     </q-item-section>
                     <q-item-section>
-                      <q-item-label>{{ servicio.nombre }}</q-item-label>
-                      <q-item-label caption>${{ servicio.precio }}</q-item-label>
+                      <q-item-label>{{ servicio}}</q-item-label>
+                      <q-item-label caption>${{ db.precios[servicio]["divisa"] }}</q-item-label>
                     </q-item-section>
                   </q-item>
                 </q-list>
@@ -183,7 +199,7 @@
                     <q-input 
                       outlined 
                       stack-label
-                      v-model="nuevoServicio.nombre"
+                      v-model="editForm.nombre"
                       label="Nombre del Servicio"
                       color="secondary"
                     >
@@ -197,7 +213,7 @@
                     <q-input 
                       outlined 
                       stack-label
-                      v-model.number="nuevoServicio.precio"
+                      v-model.number="editForm.precio"
                       label="Precio"
                       color="secondary"
                     >
@@ -212,7 +228,7 @@
                     <q-file 
                       outlined 
                       stack-label
-                      v-model="nuevoServicio.imagen"
+                      v-model="editForm.imagen"
                       label="Imagen referencial"
                       accept="image/*"
                       color="secondary"
@@ -248,31 +264,31 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import { useQuasar } from 'quasar'
+import db from '../db';
 
 const $q = useQuasar()
 const tab = ref('insertar')
 
-// Lista de servicios (Mock Data)
-const servicios = ref([
-  { id: 1, nombre: 'Manicure Spa', precio: 25 },
-  { id: 2, nombre: 'Corte de Cabello', precio: 15 },
-  { id: 3, nombre: 'Limpieza Facial', precio: 40 }
-])
+
 
 // --- Lógica Insertar ---
 const nuevoServicio = reactive({
   nombre: '',
   precio: null,
+  moneda: "bs",
   imagen: null
 })
 
 function guardarServicio() {
   if (nuevoServicio.nombre && nuevoServicio.precio) {
-    const id = servicios.value.length + 1
-    servicios.value.push({ id, ...nuevoServicio })
+    const id = db.servicios.length + 1
+    //db.servicios.push(nuevoServicio.nombre);
     $q.notify({ color: 'positive', message: 'Servicio agregado correctamente' })
+
+    //llamar a la API para guardar el nuevo servicio
+
     // Limpiar campos
     nuevoServicio.nombre = ''
     nuevoServicio.precio = null
@@ -284,38 +300,62 @@ function guardarServicio() {
 const servicioAEliminar = ref(null)
 
 function eliminarServicio() {
-  servicios.value = servicios.value.filter(s => s.id !== servicioAEliminar.value.id)
+  db.servicios = db.servicios.filter(s => s !== servicioAEliminar.value)
   $q.notify({ color: 'negative', message: 'Servicio eliminado' })
+  
+  //**AQUI SE MANDA A LA API */
+
   servicioAEliminar.value = null
+
+
 }
 
 // --- Lógica Modificar ---
 const servicioAModificar = ref(null)
+
 const editForm = reactive({
   nombre: '',
   precio: null,
   imagen: null
 })
 
-function cargarDatosModificar(val) {
-  if (val) {
-    editForm.nombre = val.nombre
-    editForm.precio = val.precio
-    editForm.imagen = null // La imagen suele manejarse aparte
+watch(servicioAModificar, (nuevoValor) => {
+  if (nuevoValor) {
+    // Cargar datos del servicio seleccionado en el formulario de edición
+    editForm.nombre = nuevoValor
+    editForm.precio = db.precios[nuevoValor]["divisa"]
+    //editForm.imagen = db.servicios.find(s => s.nombre === nuevoValor).imagen || null
+  } else {
+    // Limpiar formulario si no hay servicio seleccionado
+    editForm.nombre = ''
+    editForm.precio = null
+    editForm.imagen = null
   }
-}
+})
 
 function actualizarServicio() {
-  const index = servicios.value.findIndex(s => s.id === servicioAModificar.value.id)
-  if (index !== -1) {
-    servicios.value[index] = { 
-      ...servicios.value[index], 
-      nombre: editForm.nombre, 
-      precio: editForm.precio 
-    }
-    $q.notify({ color: 'secondary', message: 'Servicio actualizado' })
-    servicioAModificar.value = null
-  }
+  //aqui se hace la peticion a la api
+
+  $q.notify({ color: 'secondary', message: 'Servicio actualizado' })
+  servicioAModificar.value = null
+  
 }
 </script>
+
+<style scoped>
+/* Eliminamos el padding extra que Quasar añade a los controles internos del select */
+:deep(.no-padding-select .q-field__control),
+:deep(.no-padding-select .q-field__marginal) {
+  padding: 0 !important;
+  height: auto;
+  min-height: 0;
+  border: 0;
+}
+
+/* Ajuste opcional para centrar el texto del select si es necesario */
+:deep(.no-padding-select .q-field__native) {
+  padding: 0;
+  justify-content: center;
+}
+</style>
 

@@ -70,7 +70,7 @@ const handleSubmit = async () => {
     }
 
     localStorage.setItem('key', db.claveAcceso);
-    window.location.href = "/changePrices";   
+    window.location.href = "/admin/admin-home";   
 }
 function resetErrors(){
     errorObject.isError = false;

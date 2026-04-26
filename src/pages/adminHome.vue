@@ -27,16 +27,22 @@
         <h2 class="text-h5 text-weight-medium q-ma-none">Servicios Disponibles</h2>
       </div>
       
-      <div class="row q-col-gutter-md">
-        <div v-for="servicio in servicios" :key="servicio.id" class="col-12 col-sm-6 col-md-3">
-          <q-card flat bordered class="my-card hover-shadow">
-            <q-img :src="servicio.imagen" height="150px" />
-            <q-card-section>
-              <div class="text-h6">{{ servicio.nombre }}</div>
-              <div class="text-subtitle2 text-secondary">{{ servicio.precio }}</div>
-            </q-card-section>
-          </q-card>
-        </div>
+      <div >
+        <q-list bordered separator class="bg-white rounded-borders">
+            <q-item v-for="service, index in db.servicios" clickable v-ripple>
+            <q-item-section avatar>
+                <q-avatar color="secondary" text-color="white">
+                {{ index + 1 }}
+                </q-avatar>
+            </q-item-section>
+
+            <q-item-section>
+                <q-item-label class="text-weight-bold">{{ service.toUpperCase() }}</q-item-label>
+                <q-item-label caption lines="2">${{ db.precios[service]["pago-movil"] }}</q-item-label>
+            </q-item-section>
+
+            </q-item>
+      </q-list>
       </div>
     </div>
 
@@ -47,10 +53,10 @@
       </div>
 
       <q-list bordered separator class="bg-white rounded-borders">
-        <q-item v-for="modulo in modulos" :key="modulo.id" clickable v-ripple>
+        <q-item v-for="modulo, index in modulos" :key="modulo.id" clickable v-ripple>
           <q-item-section avatar>
             <q-avatar color="secondary" text-color="white">
-              {{ modulo.id }}
+              {{ index + 1 }}
             </q-avatar>
           </q-item-section>
 
@@ -59,11 +65,6 @@
             <q-item-label caption lines="2">{{ modulo.descripcion }}</q-item-label>
           </q-item-section>
 
-          <q-item-section side>
-            <q-badge :color="modulo.completado ? 'positive' : 'warning'">
-              {{ modulo.completado ? 'Activo' : 'Pendiente' }}
-            </q-badge>
-          </q-item-section>
         </q-item>
       </q-list>
     </div>
@@ -73,7 +74,7 @@
 
 <script setup>
 import { ref } from 'vue'
-
+import db from '../db';
 
 // Datos de ejemplo para servicios
 const servicios = ref([
@@ -92,8 +93,8 @@ const modulos = ref([
 ])
 
 const logout = () => {
-  console.log('Cerrando sesión...')
-  // Aquí iría tu lógica de redirección o limpieza de tokens
+    localStorage.removeItem('key') // Elimina el key de autenticación
+    window.location.href = '/' // Redirige al inicio de sesión
 }
 </script>
 
