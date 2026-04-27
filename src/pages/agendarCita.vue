@@ -1,76 +1,147 @@
 <template>
-  <q-page class="bg-accent flex flex-center q-pa-md">
-    <div class="text-center full-width" style="max-width: 800px">
+  <q-page class="full-page-container flex flex-center q-pa-lg">
+    <div class="content-wrapper text-center">
       
-      <h3 class="text-dark font q-mt-none q-mb-md">
-        ¿Cómo Agendar tu cita?
-      </h3>
+      <header class="q-mb-xl">
+        <h1 class="text-h2 text-weight-bolder q-mb-md" style="color: #f50057 ">
+          Agenda tu Cita
+        </h1>
+        <p class="text-subtitle1 text-grey-8 shadow-text">
+          Para brindarte la mejor atención en tus <strong>cejas y pestañas</strong>, 
+          por favor completa los siguientes campos. Al finalizar, pulsa el botón 
+          para enviarnos un mensaje directo y confirmar tu espacio.
+        </p>
+      </header>
 
-      <q-card flat class="bg-transparent q-mb-xl">
-        <q-card-section>
-          <div class="text-h5 text-grey-9 text-weight-medium">
-            Para agendar la cita, consulte al número de teléfono de Besabet Chacón: 
-            <span class="text-secondary">0412-6944356</span>.
-          </div>
-          <div class="text-subtitle1 q-mt-sm text-grey-8">
-            Comunícate con ella para cuadrar el horario, el servicio y los metodos de pago.
-          </div>
-        </q-card-section>
-      </q-card>
-
-      <div class="flex flex-center">
-        <div class="video-container shadow-24">
-          <video
-            autoplay
-            loop
-            muted
-            playsinline
-            class="video-player"
+      <div class="row q-col-gutter-md justify-center items-center">
+        <div class="col-12 col-sm-5">
+          <q-select
+            v-model="appointment.service"
+            :options="serviceOptions"
+            label="Selecciona el servicio"
+            outlined
+            bg-color="white"
+            color="pink-12"
+            class="custom-input"
           >
-            <source src="../assets/video.mp4" type="video/mp4">
-            Tu navegador no soporta videos.
-          </video>
+            <template v-slot:prepend>
+              <q-icon name="auto_awesome" color="pink-12" />
+            </template>
+          </q-select>
+        </div>
+
+        <div class="col-12 col-sm-5">
+          <q-input
+            v-model="appointment.time"
+            label="¿A qué hora vendrás?"
+            outlined
+            bg-color="white"
+            color="pink-12"
+            mask="time"
+            class="custom-input"
+          >
+            <template v-slot:append>
+              <q-icon name="access_time" class="cursor-pointer" color="pink-12">
+                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                  <q-time v-model="appointment.time" format24h>
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Listo" color="pink-12" flat />
+                    </div>
+                  </q-time>
+                </q-popup-proxy>
+              </q-icon>
+            </template>
+          </q-input>
+        </div>
+
+        <div class="col-12 q-mt-xl">
+          <q-btn
+            label="Enviar solicitud por WhatsApp"
+            icon="fab fa-whatsapp"
+            color="pink-12"
+            size="lg"
+            rounded
+            unelevated
+            padding="15px 40px"
+            class="send-button shadow-5"
+            @click="sendMessage"
+          />
         </div>
       </div>
-
     </div>
   </q-page>
 </template>
 
 <script setup>
-// Usando Composition API (Script Setup) que es el estándar actual de Quasar/Vue 3
+import { reactive } from 'vue'
+
+const appointment = reactive({
+  service: '',
+  time: ''
+})
+
+const serviceOptions = [
+  'Laminado de Cejas',
+  'Extensiones punto a punto',
+  'Volumen Ruso',
+  'Depilación con Hilo',
+  'Limpieza Facial Express'
+]
+
+const sendMessage = () => {
+  if (!appointment.service || !appointment.time) {
+    alert("Por favor rellena ambos campos antes de enviar.")
+    return
+  }
+
+  const phoneNumber = "584120000000"
+  const message = `¡Hola! ✨ Me gustaría agendar una cita:\n\n🌸 *Servicio:* ${appointment.service}\n⏰ *Hora:* ${appointment.time}\n\n¿Tienen disponibilidad?`
+  
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
+  window.open(whatsappUrl, '_blank')
+}
 </script>
 
 <style lang="scss" scoped>
-.font {
-  font-family: cursive ,'Segoe Script', 'Comic Sans MS' ;
+.full-page-container {
+  /* Fondo con degradado suave */
+  background: linear-gradient(135deg, #fff5f7 0%, #fce4ec 100%);
+  min-height: 100vh;
 }
 
-.video-container {
-  width: 280px; // Un poco más estrecho para simular un móvil real
-  height: 500px;
-  border-radius: 35px; // Bordes más redondeados tipo smartphone
-  overflow: hidden;
-  background-color: #000;
-  border: 8px solid #1a1a1a; // Marco más grueso para efecto de dispositivo
-  position: relative;
-}
-
-.video-player {
+.content-wrapper {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 900px; /* Ancho máximo para que no se estire demasiado en monitores grandes */
 }
 
-// Opcional: añade un reflejo sutil al video
-.video-container::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
-  pointer-events: none;
+.shadow-text {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.custom-input {
+  transition: transform 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.send-button {
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+    background: #e91e63 !important; /* Un tono un poco más vibrante al pasar el mouse */
+  }
+}
+
+/* Ajustes para móviles */
+@media (max-width: 600px) {
+  .text-h2 {
+    font-size: 2.5rem;
+  }
 }
 </style>
