@@ -49,6 +49,58 @@
       </div>
     </section>
 
+    <section id="prices" class=" q-py-lg bg-grey-1">
+    <div class="container-fluid">
+      
+      <q-card flat class="price-section-card no-border-radius">
+        <q-card-section class="row items-center q-pb-none">
+          <div class="text-h5 text-weight-bolder text-secondary">Precio de Servicios</div>
+          <q-space />
+          <q-badge outline color="secondary" class="q-pa-sm">
+            Tasa: {{ tasaCambio }} BS/$
+          </q-badge>
+        </q-card-section>
+
+        <q-card-section>
+          <q-list class="row q-col-gutter-md">
+            <q-item 
+              v-for="[key, value] of Object.entries(db.precios)" 
+              :key="key" 
+              class="col-12 col-md-6 q-mb-sm item-border"
+            >
+              <q-item-section>
+                <q-item-label class="text-subtitle1 text-weight-bold">{{ key }}</q-item-label>
+              </q-item-section>
+
+              <q-item-section side class="price-container">
+                <div class="text-right">
+                  <div class="text-h6 text-green-8">${{ value.divisa }}</div>
+                  
+                  <div class="text-caption text-dark">
+                    <q-icon name="smartphone" size="xs" class="text-dark"/> 
+                    Pago Movil: {{ (value.divisa * tasaCambio).toLocaleString('es-VE') }} BS
+                  </div>
+                  
+                  <div class="text-caption text-orange-9">
+                    <q-icon name="payments" size="xs" />
+                    Efectivo: {{ (value.divisa * tasaCambio).toLocaleString('es-VE') }} BS
+                  </div>
+                </div>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-card-section>
+
+        <q-card-section class="text-center q-pt-md">
+          <p class="text-caption text-dark italic">
+            * Los precios en bolívares están sujetos a cambios según la fluctuación de la tasa del día.
+          </p>
+        </q-card-section>
+      </q-card>
+
+    </div>
+  </section>
+
     <section class="q-py-xl bg-primary">
       <div class="container q-px-md text-center">
         <h3 class="text-h4 text-weight-bolder text-dark q-mb-xl">Trabajos</h3>
@@ -113,6 +165,8 @@
         />
       </div>
     </section>
+
+    
 
     <section class="bg-pale-pink q-py-xl">
       <div class="container text-center q-px-md">
@@ -224,6 +278,7 @@
                 <l-map
                   ref="map"
                   v-model:zoom="zoom"
+                  :options="{ attributionControl: false }"
                   :center="[location.lat, location.lng]"
                   :use-global-leaflet="false"
                 >
@@ -268,7 +323,9 @@ import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import { copyToClipboard as quasarCopy, useQuasar } from 'quasar'
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import db from '../db'
 
+const tasaCambio = ref(36.50)
 
 const $q = useQuasar();
 const confirm = ref(false);
@@ -277,7 +334,7 @@ const router = useRouter()
 
 //en este onMounted, usamos la api de intersectionObserver, para detectar la seccion que esta en pantalla y colocarlo en la ruta sin recargar la pagina
 //esto permitira que cuando colocamos la id de la seccion en la ruta, nos retornara a esa ruta
-onMounted(() => {
+onMounted(async () => {
   const observerOptions = {
     root: null,
     rootMargin: '0px',
@@ -296,13 +353,20 @@ onMounted(() => {
   }
 
   const observer = new IntersectionObserver(observerCallback, observerOptions)
-  /*
-  // Observamos todas las secciones que tengan un ID
-  document.querySelectorAll('section[id]').forEach((section) => {
-    observer.observe(section)
-  })*/
 
-  // Limpieza al destruir el componente
+  //retornamos la tasa mediante una api
+
+  try {
+    const response = await fetch('https://ve.dolarapi.com/v1/dolares/oficial')
+    const data = await response.json()
+    
+    // La API devuelve un objeto con la propiedad "promedio" o "valor"
+    tasaCambio.value = data.promedio; 
+
+  } catch (error) {
+    console.error("Error obteniendo la tasa:", error)
+  }
+
   onUnmounted(() => observer.disconnect())
 })
 
@@ -525,6 +589,26 @@ $brand-pink-overlay: rgba(230, 180, 205, 0.65); /* Filtro de la imagen principal
   border-radius: 12px;
   overflow: hidden;
   width: 100%; height: 250px
+}
+
+.price-section-card {
+  background: transparent;
+  width: 100%;
+}
+
+/* Estilo para separar los items visualmente si están en grid */
+.item-border {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.price-container {
+  min-width: 140px;
+}
+
+/* Ajuste para que se vea bien en pantallas muy anchas */
+.container-fluid {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 /* MEDIA QUERIES PARA MÓVILES */

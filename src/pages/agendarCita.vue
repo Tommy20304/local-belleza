@@ -7,9 +7,10 @@
           Agenda tu Cita
         </h1>
         <p class="text-subtitle1 text-grey-8 shadow-text">
-          Para brindarte la mejor atención en tus <strong>cejas y pestañas</strong>, 
+          Para agendar la cita, 
           por favor completa los siguientes campos. Al finalizar, pulsa el botón 
-          para enviarnos un mensaje directo y confirmar tu espacio.
+          para enviar un mensaje a Besabet Chacon. Si necesitas agregar mas informacion,
+          puedes hacerlo en el mensaje de WhatsApp.
         </p>
       </header>
 
@@ -17,7 +18,7 @@
         <div class="col-12 col-sm-5">
           <q-select
             v-model="appointment.service"
-            :options="serviceOptions"
+            :options="db.servicios"
             label="Selecciona el servicio"
             outlined
             bg-color="white"
@@ -37,7 +38,6 @@
             outlined
             bg-color="white"
             color="pink-12"
-            mask="time"
             class="custom-input"
           >
             <template v-slot:append>
@@ -74,6 +74,7 @@
 
 <script setup>
 import { reactive } from 'vue'
+import db from '../db'
 
 const appointment = reactive({
   service: '',
