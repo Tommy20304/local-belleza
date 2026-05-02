@@ -195,10 +195,11 @@
 
         <q-btn 
           class="hero-btn q-mt-md "
-          label="INSCRIBIRSE AL CURSO" 
+          label="MAS INFORMACIÓN" 
           no-caps 
           unelevated
-          size="lg" 
+          size="lg"
+          :to="{ name: 'agendar-curso'}" 
           padding="12px 40px"
         />
       </div>
