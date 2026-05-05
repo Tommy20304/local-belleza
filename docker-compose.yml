@@ -4,4 +4,4 @@ services: #indicate the services or containers that will be used in the applicat
     build: .  #indicate the path where the Dockerfile is located to build the image
     ports:
       - "5173:5173" #indicate the port mapping between the host machine and the container, the hyphen indicates that can be add more ports
-      - "5174:5174" #another port 
+      - "5175:5175" #another port 
